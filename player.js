@@ -211,4 +211,36 @@ if(navigator.mediaSession){
     stop:()=>{pause();setTime(0);redraw();}};
   for(const [action,handler] of Object.entries(actions)){try{navigator.mediaSession.setActionHandler(action,handler);}catch{}}
 }
+function setupLessonPhoto() {
+  const sheetLink = $("view-sheet");
+  const sheetDialog = $("sheet-dialog");
+  const sheetViewport = $("sheet-viewport");
+  const sheetZoom = $("sheet-zoom");
+  if (!sheetLink || !sheetDialog) return;
+  sheetLink.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+        typeof sheetDialog.showModal !== "function") return;
+    event.preventDefault();
+    if (!$("sheet-photo").hasAttribute("src")) $("sheet-photo").src = sheetLink.href;
+    sheetDialog.showModal();
+  });
+  sheetZoom.addEventListener("click", () => {
+    const enlarged = sheetViewport.classList.toggle("enlarged");
+    sheetZoom.textContent = enlarged ? "Fit page" : "Zoom in";
+    if (!enlarged) sheetViewport.scrollTo(0, 0);
+  });
+  sheetDialog.addEventListener("close", () => {
+    sheetViewport.classList.remove("enlarged");
+    sheetZoom.textContent = "Zoom in";
+    sheetViewport.scrollTo(0, 0);
+    sheetLink.focus({preventScroll:true});
+  });
+  sheetDialog.addEventListener("click", event => {
+    if (event.target !== sheetDialog) return;
+    const bounds = sheetDialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) sheetDialog.close();
+  });
+}
+setupLessonPhoto();
 createMixer();buildLibrary();selectionUI();loopUI();rebuild(false);
