@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#282537"><meta name="description" content="Practise Dhattu Varisaigal with a custom set of veena lines, a guide voice and an eight-beat turn to play."><title>Veena Practice Room</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><div class="wrap top-inner"><div class="brand"><span class="mark" aria-hidden="true">♫</span>Veena Practice Room</div><a class="download" id="download" download="Veena practice.wav" aria-disabled="true"><span aria-hidden="true">↓</span> Save mix <span class="format">WAV</span></a></div></header>
+<main class="wrap"><div class="lesson"><div><p class="eyebrow">Lesson 4</p><h1>Dhattu Varisaigal</h1></div><p class="details">Mayamalavagowla <i></i> Adi tala <i></i> 84 BPM</p></div>
+<div class="desk"><section class="player" aria-label="Practice player">
+<div class="player-top"><span class="state"><span id="lamp"></span><span id="status">Ready</span></span><span id="position">1 of 4 lines</span></div>
+<div class="track-title"><h2 id="now">Line 01</h2><span id="phase">Mayur &amp; veena</span></div>
+<div id="notes" class="notes" aria-label="Swaras in this line"></div>
+<div class="timeline"><input id="seek" type="range" min="0" max="1000" value="0" step="0.1" aria-label="Seek through the practice set"><div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div></div>
+<div class="transport"><button type="button" id="repeat" class="repeat" aria-pressed="true"><span class="glyph" data-icon="repeat"></span><span>Loop set</span></button><div class="primary-controls"><button id="prev" class="skip" aria-label="Previous line"><span class="glyph" data-icon="prev"></span></button><button id="play" class="play" aria-label="Play practice set"><span class="glyph" data-icon="play"></span></button><button id="next" class="skip" aria-label="Next line"><span class="glyph" data-icon="next"></span></button></div><span class="balance"></span></div><audio id="audio" preload="auto" playsinline></audio></section>
+<section class="settings panel"><div class="section-title"><h2>Sound &amp; practice</h2><span class="glyph" data-icon="mix"></span></div>
+<div class="mixer" id="mixer"></div>
+<div class="options"><label class="switch-row"><span>Say line numbers</span><input type="checkbox" id="announce" checked><span class="switch" aria-hidden="true"></span></label><label class="switch-row"><span>Eight beats to play back</span><input type="checkbox" id="response" checked><span class="switch" aria-hidden="true"></span></label></div></section></div>
+<section class="library panel"><div class="library-head"><div><p class="eyebrow">Practice set</p><h2>Choose your lines</h2></div><div class="presets" aria-label="Selection shortcuts"><button id="first4">First four</button><button id="all20">All 20</button><button id="clear">Clear</button></div></div>
+<p class="hint">Tap lines in the order you want to hear them. Tap again to remove one.</p>
+<div id="grid" class="grid" aria-label="Lesson lines"></div>
+<details class="queue"><summary><span>Playing order</span><span id="selection">4 selected</span></summary><ol id="order"></ol></details></section>
+<details class="phone"><summary>Listening with your phone locked</summary><p>Tap Play before locking your screen or switching apps. Supported browsers show playback controls on the lock screen. If your phone stops browser audio, or you want to close the tab, choose <b>Save mix</b> and open the WAV in your music player. Turn on repeat there to loop it.</p></details><p id="message" role="status" aria-live="polite"></p>
+</main><script src="recordings.js"></script><script src="mix.js"></script><script src="player.js"></script></body></html>
